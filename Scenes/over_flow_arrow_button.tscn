@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://cltq0487ngegh"]
+
+[ext_resource type="Script" uid="uid://dhd4jfud4p4bt" path="res://Scripts/over_flow_arrow_button.gd" id="1_84rpq"]
+[ext_resource type="Texture2D" uid="uid://dcoq2xehtvh6u" path="res://Images/Buttons/OverFlowArrowButton.png" id="1_o043k"]
+[ext_resource type="BitMap" path="res://Images/Buttons/OverFlowArrowButtonBitMap.tres" id="3_wiq0i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84rpq"]
+atlas = ExtResource("1_o043k")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiq0i"]
+atlas = ExtResource("1_o043k")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sygq2"]
+atlas = ExtResource("1_o043k")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta3mm"]
+atlas = ExtResource("1_o043k")
+region = Rect2(0, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4qee"]
+atlas = ExtResource("1_o043k")
+region = Rect2(0, 400, 100, 100)
+
+[node name="OverFlowArrowButton" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_84rpq")
+
+[node name="Back" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 208.0
+offset_right = 637.0
+offset_bottom = 308.0
+rotation = 1.5708
+pivot_offset = Vector2(50, 50)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_84rpq")
+texture_pressed = SubResource("AtlasTexture_wiq0i")
+texture_hover = SubResource("AtlasTexture_sygq2")
+texture_disabled = SubResource("AtlasTexture_ta3mm")
+texture_focused = SubResource("AtlasTexture_h4qee")
+texture_click_mask = ExtResource("3_wiq0i")
+ignore_texture_size = true
+
+[node name="Advance" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 529.0
+offset_top = 104.0
+offset_right = 629.0
+offset_bottom = 204.0
+rotation = -1.5708
+pivot_offset = Vector2(50, 50)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_84rpq")
+texture_pressed = SubResource("AtlasTexture_wiq0i")
+texture_hover = SubResource("AtlasTexture_sygq2")
+texture_disabled = SubResource("AtlasTexture_ta3mm")
+texture_focused = SubResource("AtlasTexture_h4qee")
+texture_click_mask = ExtResource("3_wiq0i")
+ignore_texture_size = true
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Advance" to="." method="_on_advance_pressed"]
