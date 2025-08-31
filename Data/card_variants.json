@@ -2,8 +2,15 @@
 	"placeholder": {
 		"name": "Placeholder",
 		"cost": 0,
-		"base1": {},
+		"base1": {
+			"effects": [
+				["move", 2]
+			]
+		},
 		"base2": {},
-		"special": {}
+		"special": {
+			"target": "Soldier",
+			"action": {}
+		}
 	}
 }

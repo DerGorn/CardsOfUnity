@@ -1,0 +1,57 @@
+{
+	"name": "Test",
+	"tiles": ["HexBorder.png"],
+	"map": [
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [0,0]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [0,-1]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [0,-2]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [0,-3]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [1,0]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [1,-1]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [2,0]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [2,-1]
+		},
+		{
+			"tiles": 0,
+			"tile_pos": [0, 0],
+			"pos": [3,-1]
+		}
+	],
+	"characters": [
+		{
+			"scene": "character",
+			"pos": [0,0]
+		}
+	]
+}

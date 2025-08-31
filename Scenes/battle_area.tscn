@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://c3ovy71jygok7"]
+
+[ext_resource type="Script" uid="uid://8311jajo0oep" path="res://Scripts/battle_area.gd" id="1_nek7h"]
+[ext_resource type="Texture2D" uid="uid://c1rnsjdr40346" path="res://Images/Hexes/HexBorder.png" id="1_rpt1q"]
+[ext_resource type="Script" uid="uid://17v14fk7orn5" path="res://Scripts/tile_map_layer.gd" id="3_84oke"]
+[ext_resource type="Script" uid="uid://c6kjhahmpm031" path="res://Scripts/camera.gd" id="3_fehfv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nek7h"]
+texture = ExtResource("1_rpt1q")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fehfv"]
+tile_shape = 3
+tile_offset_axis = 1
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_nek7h")
+
+[node name="BattleArea" type="Node2D"]
+position = Vector2(400, 700)
+scale = Vector2(3, 3)
+script = ExtResource("1_nek7h")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(53, -7.66667)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 254, 255, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 253, 255, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 253, 255, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 254, 255, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_fehfv")
+script = ExtResource("3_84oke")
+
+[node name="Camera" type="Node2D" parent="."]
+script = ExtResource("3_fehfv")

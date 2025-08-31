@@ -1,19 +1,41 @@
 extends Node2D
 
+@export_group("Card Area Padding", "card_area_padding")
+@export var card_area_padding_left: int = 100:
+	set(value):
+		card_area_padding_left = value
+		calc_max_visisble_cards()
+@export var card_area_padding_right: int = 100:
+	set(value):
+		card_area_padding_right = value
+		calc_max_visisble_cards()
+@export var card_area_padding_top: int = 30
+@export var card_area_padding_bottom: int = 30
+@export_group("")
+
+@export var card_scale: float = 1.0:
+	set(value):
+		card_scale = value
+		card_width = card_scale * Card.CARD_WIDTH
+		card_height = card_scale * Card.CARD_HEIGHT
+var card_width: float = card_scale * Card.CARD_WIDTH:
+	set(value):
+		card_width = value
+		calc_max_visisble_cards()
+var card_height: float = card_scale * Card.CARD_HEIGHT
+
+const CARD_GAP: int = 10
+
 @export var card_count: int = 0
 var cards: Array[Card] = []
 
 var scroll_index: int = 0
 
 const CARD_SCENE = preload("res://Scenes/card.tscn")
-const CARD_AREA_PADDING_LEFT: int = 100
-const CARD_AREA_PADDING_RIGHT: int = 100
-const CARD_AREA_PADDING_TOP: int = 30
-const CARD_WIDTH: int = 320
-const CARD_HEIGHT: int = 440
-const CARD_GAP: int = 10
-const MAX_VISIBLE_CARDS: int = 5
 const REFERENCE_WINDOW_SIZE: Vector2 = Vector2(1920, 1080)
+var max_visible_cards: int = 5
+func calc_max_visisble_cards():
+	max_visible_cards = floor((REFERENCE_WINDOW_SIZE.x - card_area_padding_left - card_area_padding_right + CARD_GAP) / (card_width + CARD_GAP))
 
 @onready var scroll_buttons = $OverFlowArrowButton
 const SCROLL_BUTTON_WIDTH: int = 100
@@ -23,8 +45,10 @@ const SCROLL_BUTTON_HEIGHT: int = 100
 @onready var right_label: Label = $RightCardsLabel
 
 func _ready() -> void:
-	var left_scroll_button_position =  Vector2(CARD_AREA_PADDING_LEFT - SCROLL_BUTTON_WIDTH, (CARD_AREA_PADDING_TOP + CARD_HEIGHT - SCROLL_BUTTON_HEIGHT) / 2.0)
-	var right_scroll_button_position = Vector2(REFERENCE_WINDOW_SIZE.x - CARD_AREA_PADDING_RIGHT, (CARD_AREA_PADDING_TOP + CARD_HEIGHT - SCROLL_BUTTON_HEIGHT) / 2.0)
+	position = Vector2(0, REFERENCE_WINDOW_SIZE.y - (card_area_padding_bottom + card_area_padding_top + card_height))
+	
+	var left_scroll_button_position =  Vector2(card_area_padding_left - SCROLL_BUTTON_WIDTH, (card_area_padding_top + card_height ) / 2.0 - SCROLL_BUTTON_HEIGHT/2.0)
+	var right_scroll_button_position = Vector2(REFERENCE_WINDOW_SIZE.x - card_area_padding_right, (card_area_padding_top + card_height) / 2.0 - SCROLL_BUTTON_HEIGHT/2.0)
 	scroll_buttons.back_position = left_scroll_button_position
 	scroll_buttons.advance_postion = right_scroll_button_position
 	
@@ -39,6 +63,8 @@ func _ready() -> void:
 		self.add_child(card)
 		cards.append(card)
 		card.visible = false
+		card.position.y = card_height / 2.0 + card_area_padding_top
+		card.scale = Vector2(card_scale, card_scale)
 
 	rescale()
 	position_cards()
@@ -49,11 +75,11 @@ func rescale():
 	scale = window_size / REFERENCE_WINDOW_SIZE
 
 func position_cards():
-	var amount_visible_cards = min(card_count - scroll_index, MAX_VISIBLE_CARDS)
+	var amount_visible_cards = min(card_count - scroll_index, max_visible_cards)
 	right_label.text = "+" + str(card_count - scroll_index - amount_visible_cards)
 	left_label.text = "+" + str(scroll_index)
 	
-	if card_count - scroll_index <= MAX_VISIBLE_CARDS:
+	if card_count - scroll_index <= max_visible_cards:
 		scroll_buttons.disable_advance()
 		right_label.visible = false
 	else:
@@ -66,15 +92,14 @@ func position_cards():
 		scroll_buttons.disable_back()
 		left_label.visible = false
 
-	var card_area_center = (REFERENCE_WINDOW_SIZE.x - CARD_AREA_PADDING_LEFT - CARD_AREA_PADDING_RIGHT) / 2
-	var start_pos = card_area_center + CARD_AREA_PADDING_LEFT - (CARD_WIDTH + CARD_GAP) * (amount_visible_cards - 1) / 2
+	var card_area_center = (REFERENCE_WINDOW_SIZE.x - card_area_padding_left - card_area_padding_right) / 2
+	var start_pos = card_area_center + card_area_padding_left - (card_width + CARD_GAP) * (amount_visible_cards - 1) / 2
 
 	for card_index in range(scroll_index, amount_visible_cards + scroll_index):
 		var card = cards[card_index]
-		card.position.y = CARD_HEIGHT / 2.0 + CARD_AREA_PADDING_TOP
 		card.position.x = start_pos 
 		card.visible = true
-		start_pos += CARD_WIDTH + CARD_GAP
+		start_pos += card_width + CARD_GAP
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -86,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_over_flow_arrow_button_advance() -> void:
 	cards[scroll_index].visible = false
-	scroll_index = min(card_count - MAX_VISIBLE_CARDS, scroll_index + 1)
+	scroll_index = min(card_count - max_visible_cards, scroll_index + 1)
 	position_cards()
 
 func _on_over_flow_arrow_button_back() -> void:

@@ -2,15 +2,34 @@
 class_name Card
 extends Node2D
 
+enum Targets { Soldier }
+class Effect:
+	pass
+
 class BaseAction:
 	static func from_dict(data: Dictionary) -> BaseAction:
-		return BaseAction.new()
+		var instance = BaseAction.new()
+		return instance
 
 class SpecialAction:
+	var target: Targets
+	var action: BaseAction
 	static func from_dict(data: Dictionary) -> SpecialAction:
-		return SpecialAction.new()
+		var instance = SpecialAction.new()
+		instance.target = Targets.get(data.target)
+		instance.action = BaseAction.from_dict(data.action)
+		return instance
+	
+	func get_card_color():
+		match target:
+			Targets.Soldier:
+				return Color.from_ok_hsl(1.0, 0.7, 0.5)
 
 var card_variants = JSON.parse_string(FileAccess.get_file_as_string("res://Data/card_variants.json"))
+
+const CARD_WIDTH: int = 320
+const CARD_HEIGHT: int = 440
+const FOCUS_SCALE: float = 1.2
 
 var cost: int = 0
 var card_name: String = ""
@@ -41,11 +60,22 @@ func _validate_property(property: Dictionary) -> void:
 	property.hint_string = ",".join(variants.keys())
 
 func update_card():
-	$Cost.text = str(cost)
-	$Name.text = card_name
+	$Sprites/Cost.text = str(cost)
+	$Sprites/Name.text = card_name
+	$Sprites/Background.modulate = special_action.get_card_color()
 
-#const REFERENCE_WINDOW_SIZE: Vector2 = Vector2(1920, 1080)
+var last_z: int = 0
+var last_scale: Vector2 = Vector2(1, 1)
+func focus():
+	global_position.y -= CARD_HEIGHT * scale.y * (FOCUS_SCALE - 1.0) / 2
+	last_scale = $Sprites.scale
+	$Sprites.apply_scale(Vector2(FOCUS_SCALE, FOCUS_SCALE))
+	last_z = z_index
+	z_index = 10
+	$Sprites/Highlight.visible = true
 
-#func _ready() -> void:
-	#var window_size = Vector2(DisplayServer.window_get_size())
-	#scale = window_size / REFERENCE_WINDOW_SIZE
+func unfocus():
+	$Sprites.scale = last_scale
+	z_index = last_z
+	global_position.y += CARD_HEIGHT * scale.y * (FOCUS_SCALE - 1.0) / 2
+	$Sprites/Highlight.visible = false
